@@ -11,6 +11,18 @@
 
 ---
 
+## 🚀 System Identity (Defining TERRA-AGENT)
+
+To understand this project, it is essential to distinguish it from standard automated irrigation:
+
+| ❌ What it is NOT | ✅ What it IS |
+| :--- | :--- |
+| Simple IoT irrigation | **Decision-making AI system** for agriculture |
+| Sensor + Cloud relay | **Reasoning-based** edge intelligence |
+| Static threshold control | **Explainable AI Agent** with predictive logic |
+
+---
+
 ## 🧩 How It Works (Quick View)
 
 1. **Perception**: Sensors collect high-fidelity environmental data.
@@ -65,24 +77,46 @@ Unlike traditional systems that are just ON/OFF, TERRA-AGENT can decide **WHEN**
 
 ## ⚙️ System Architecture
 
-### High-Level Flow
+### Final System Flow
 
 ```mermaid
-flowchart LR
-A[Soil + Weather Sensors] --> B[ESP32 Edge Node]
-B -->|Event-based Data| C[Edge AI Agent]
-C --> D[Decision Engine]
-D -->|Irrigate / Delay / Skip| E[Relay Control Pump]
-B -->|LoRa / WiFi| F[AWS IoT Core]
-F --> G[Lambda AI Agent]
-G --> H[DynamoDB]
-G --> I[SNS Alerts]
-C -->|Offline Mode| D
+flowchart TD
+
+A[Sensors] --> B[ESP32 Edge AI]
+
+B --> C[Perception]
+C --> D[Belief Update]
+D --> E[Decision Engine]
+
+E --> F[Relay Pump]
+
+B -->|Event Data| G[AWS IoT Core]
+G --> H[Lambda Agent]
+H --> I[DynamoDB]
+H --> J[SNS Alerts]
+I --> K[Dashboard]
 ```
 
-### Detailed Structure
+### What Makes TERRA-AGENT Different?
 
-See [docs/system_overview.md](docs/system_overview.md) for the complete engineering architecture.
+| Feature | Normal IoT Systems | TERRA-AGENT |
+| :--- | :--- | :--- |
+| **Input** | Soil Moisture Only | Soil + Plant + Weather |
+| **Logic** | Static Threshold | Decision Agent (POMDP) |
+| **Action** | Binary (ON/OFF) | 4 Discrete Actions |
+| **Intelligence** | None | Real-time Reasoning |
+| **Offline** | No | Yes (Autonomous Edge) |
+| **Explanation** | No | Yes (Human-Readable) |
+
+### Layer-by-Layer Architecture
+
+- **🟢 Layer 1 — Sensing (Field)**: FDR Soil, Temp/Humidity, IR (Crop Stress), and Rain sensors.
+- **🟢 Layer 2 — Edge (ESP32 Brain)**: Perception, Belief Update (Kalman), and Decision Engine.
+- **🟢 Layer 3 — Decision Engine**: Input farm state → Output action (Irrigate, Delay, Skip, Alert).
+- **🟢 Layer 4 — Actuation**: Direct relay control for pump precision.
+- **🟢 Layer 5 — Communication**: Low-power LoRa/MQTT event-driven transmission.
+- **🟢 Layer 6 — Cloud (AWS)**: IoT Core, Lambda Agent, DynamoDB storage, and SNS Alerts.
+- **🟢 Layer 7 — Dashboard**: Visualization of moisture trends and agent explanations.
 
 ---
 
@@ -119,7 +153,7 @@ python src/simulation/demo_run.py
 
 ## 📂 Repository Structure
 
-```
+```text
 TERRA-AGENT/
 ├── docs/           # Technical documentation & Analysis
 ├── src/            # Core logic (Agent, Edge, Cloud)
