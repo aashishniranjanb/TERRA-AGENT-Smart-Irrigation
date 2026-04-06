@@ -9,7 +9,29 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-TERRA-AGENT is a hybrid edge-AI irrigation decision system designed for rural environments with limited power and connectivity. It combines IoT sensing, edge intelligence, and cloud-assisted optimization to provide explainable decision-making for farmers.
+---
+
+## 🧩 How It Works (Quick View)
+
+1. **Perception**: Sensors collect high-fidelity environmental data.
+2. **Edge Processing**: ESP32 AI Agent computes the localized farm state.
+3. **Decision Engine**: Agent selects optimal action (`Irrigate`, `Delay`, or `Skip`).
+4. **Cloud Layer**: AWS IoT Core optimizes and logs decisions for long-term health.
+5. **Explainability**: System generates human-readable reasoning for every action.
+
+## ⚡ Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/aashishniranjanb/TERRA-AGENT-Smart-Irrigation.git
+
+# Install dependencies
+cd TERRA-AGENT-Smart-Irrigation
+pip install -r requirements.txt
+
+# Run simulation
+python src/simulation/demo_run.py
+```
 
 ---
 
