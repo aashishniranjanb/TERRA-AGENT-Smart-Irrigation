@@ -1,0 +1,15 @@
+{
+  "TableName": "IrrigationLog",
+  "KeySchema": [
+    { "AttributeName": "DeviceId", "KeyType": "HASH" },
+    { "AttributeName": "Timestamp", "KeyType": "RANGE" }
+  ],
+  "AttributeDefinitions": [
+    { "AttributeName": "DeviceId", "AttributeType": "S" },
+    { "AttributeName": "Timestamp", "AttributeType": "N" }
+  ],
+  "ProvisionedThroughput": {
+    "ReadCapacityUnits": 5,
+    "WriteCapacityUnits": 5
+  }
+}
