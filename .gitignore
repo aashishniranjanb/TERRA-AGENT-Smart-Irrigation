@@ -1,0 +1,30 @@
+# Environment
+.venv/
+venv/
+env/
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node (Dashboard has its own but this is extra safety)
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Terra Agent specific
+experiments/old/
+*.webp
+*.png
+!dashboard/public/*.png
+!assets/*.png
